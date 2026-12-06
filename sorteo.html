@@ -40,8 +40,8 @@
 
   /* HERO */
   .hero{position:relative;z-index:2;overflow:hidden;text-align:center;background:var(--bg)}
-  .hero-cut{position:relative;z-index:1;display:block;width:100%;max-width:470px;margin:0 auto}
-  .hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:52%;background:linear-gradient(to bottom,rgba(7,7,7,0) 42%,rgba(7,7,7,.45) 72%,var(--bg) 98%);pointer-events:none;z-index:2}
+  .hero-cut{position:relative;z-index:1;display:block;width:100%;max-width:470px;margin:0 auto;-webkit-mask-image:linear-gradient(to bottom,#000 76%,rgba(0,0,0,.4) 90%,transparent 100%);mask-image:linear-gradient(to bottom,#000 76%,rgba(0,0,0,.4) 90%,transparent 100%)}
+  .hero::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:55%;background:linear-gradient(to bottom,rgba(7,7,7,0) 38%,rgba(7,7,7,.55) 68%,var(--bg) 92%);pointer-events:none;z-index:2}
   .hero-c{position:relative;z-index:4;margin-top:-26%;padding:0 22px 14px}
   .hero-c .prize{border:0;background:none;box-shadow:none;padding:0;margin:0}
   .hero-c .pv{text-shadow:0 2px 26px rgba(0,0,0,.75)}
@@ -271,8 +271,8 @@
         <div class="cell"><div class="n" id="ss">00</div><div class="l">Seg</div></div>
       </div>
     </div>
-    <h1 class="htitle rv">Gracias por apoyarme.<br>Te lo <em>recompenso</em></h1>
-    <p class="sub rv">Cada mes sorteo cuentas de fondeo entre quienes me apoyan usando mi código. Es mi forma de agradecerte — totalmente al azar.</p>
+    <h1 class="htitle rv">En agradecimiento<br>a mi <em>comunidad</em></h1>
+    <p class="sub rv">Sorteo aleatorio como agradecimiento por el apoyo.</p>
   </section>
 
   <section>
@@ -281,8 +281,8 @@
     <div class="steps">
       <div class="step rv d1"><div class="sn">1</div><div><div class="st">Apóyame con mi código</div><div class="sd">Al comprar tu cuenta de fondeo, usa mi código <span class="code">HOMIE</span>. Ese apoyo es lo que te da la entrada.</div></div></div>
       <div class="step rv d2"><div class="sn">2</div><div><div class="st">Regístrate aquí</div><div class="sd">Llena tus datos y sube la captura de tu compra para que pueda verificarla.</div></div></div>
-      <div class="step rv d3"><div class="sn">3</div><div><div class="st">Cada apoyo suma</div><div class="sd">Cada compra con mi código cuenta como una participación. Mientras más me apoyes, más posibilidades tienes.</div></div></div>
-      <div class="step rv d4"><div class="sn">4</div><div><div class="st">Sorteo al azar</div><div class="sd">El 23 de diciembre elijo a los ganadores de forma 100% aleatoria entre los registros verificados.</div></div></div>
+      <div class="step rv d3"><div class="sn">3</div><div><div class="st">Cada apoyo suma</div><div class="sd">Cada compra con mi código cuenta como una participación.</div></div></div>
+      <div class="step rv d4"><div class="sn">4</div><div><div class="st">Sorteo en vivo</div><div class="sd">El 23 de diciembre elijo a los ganadores en vivo en mi stream de YouTube, de forma 100% aleatoria.</div></div></div>
     </div>
   </section>
 
@@ -309,13 +309,9 @@
           <label>Empresa de fondeo <span class="req">*</span></label>
           <select id="empresa" required>
             <option value="" disabled selected>Elige…</option>
-            <option>APEX</option>
-            <option>Topstep</option>
-            <option>Alpha Futures</option>
-            <option>Tradeify</option>
-            <option>Lucid</option>
-            <option>Bulenox</option>
-            <option>Otra</option>
+            <option>Apex</option>
+            <option>NYS Markets</option>
+            <option>Orion</option>
           </select>
         </div>
         <div class="fld">
