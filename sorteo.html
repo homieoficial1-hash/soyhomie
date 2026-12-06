@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070707">
+<title>Recompensa de la comunidad · NQ PROJECT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#070707; --card:#0e0e0e; --card2:#131313;
+    --line:rgba(255,255,255,.1); --line-soft:rgba(255,255,255,.06);
+    --muted:#9a9a9a; --faint:#6a6a6a;
+    --acc:#b4ff39; --accRGB:180,255,57;
+    --font:"Outfit",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    --hero-h:42dvh;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{background:var(--bg);color:#fff;font-family:var(--font);-webkit-font-smoothing:antialiased}
+  body{overflow-x:hidden}
+  .wrap{max-width:480px;margin:0 auto;min-height:100dvh;position:relative;padding-bottom:120px}
+  a{color:inherit}
+  b{font-weight:600;color:#fff}
+
+  /* grain + glow ambient */
+  .grain{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.045;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
+  .glow{position:fixed;border-radius:50%;filter:blur(90px);z-index:0;pointer-events:none}
+  .glow.g1{width:360px;height:360px;background:rgba(var(--accRGB),.08);top:-120px;left:-120px}
+  .glow.g2{width:300px;height:300px;background:rgba(var(--accRGB),.05);bottom:6%;right:-130px}
+
+  section{position:relative;z-index:2;padding:0 22px}
+
+  /* reveal */
+  .rv{opacity:0;transform:translateY(16px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+  .rv.in{opacity:1;transform:none}
+  .d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}
+
+  /* HERO */
+  .hero{position:relative;z-index:2;text-align:center;padding:46px 22px 6px}
+  .badge{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(var(--accRGB),.42);
+    background:rgba(var(--accRGB),.08);border-radius:100px;padding:7px 15px 7px 11px;margin-bottom:20px}
+  .badge .dot{width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 10px 2px rgba(var(--accRGB),.8);animation:pulse 1.8s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  .badge span{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+  .hero h1{font-size:34px;line-height:1.05;font-weight:800;letter-spacing:-.02em;margin-bottom:14px}
+  .hero h1 em{font-style:normal;color:var(--acc);text-shadow:0 0 28px rgba(var(--accRGB),.5)}
+  .hero p.sub{font-size:14.5px;line-height:1.6;color:var(--muted);max-width:380px;margin:0 auto}
+
+  /* prize */
+  .prize{margin:26px auto 0;max-width:420px;border:1px solid var(--line);border-radius:22px;
+    background:linear-gradient(180deg,rgba(var(--accRGB),.08),rgba(var(--accRGB),.02));padding:22px 20px;text-align:center;
+    box-shadow:0 20px 60px rgba(0,0,0,.5),inset 0 0 0 1px rgba(var(--accRGB),.06)}
+  .prize .pk{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);font-weight:700;margin-bottom:8px}
+  .prize .pv{font-size:40px;font-weight:900;letter-spacing:-.02em;line-height:1}
+  .prize .pv small{font-size:17px;font-weight:700;color:var(--muted);vertical-align:super}
+  .prize .pd{font-size:14px;color:var(--muted);margin-top:8px}
+  .prize .pd b{color:#fff}
+
+  /* countdown */
+  .cdwrap{margin:26px auto 0;max-width:420px;text-align:center}
+  .cdwrap .ey{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);font-weight:600;margin-bottom:12px}
+  .cd{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+  .cell{border:1px solid var(--line);border-radius:15px;background:var(--card);padding:14px 6px;box-shadow:inset 0 1px 0 rgba(255,255,255,.03)}
+  .cell .n{font-size:28px;font-weight:800;line-height:1;letter-spacing:-.02em}
+  .cell .l{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-top:7px;font-weight:600}
+
+  /* section heading */
+  .sec-ey{text-align:center;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);font-weight:700;margin:30px 0 10px}
+  .sec-ttl{text-align:center;font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.15;margin-bottom:22px}
+
+  /* steps */
+  .steps{display:flex;flex-direction:column;gap:12px}
+  .step{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:16px 16px}
+  .step .sn{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:rgba(var(--accRGB),.12);border:1px solid rgba(var(--accRGB),.4);
+    color:var(--acc);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;margin-top:1px}
+  .step .st{font-size:15.5px;font-weight:600;margin-bottom:3px}
+  .step .sd{font-size:13.5px;color:var(--muted);line-height:1.5}
+  .step .sd .code{display:inline-block;background:rgba(var(--accRGB),.14);color:var(--acc);font-weight:700;border-radius:6px;padding:1px 7px;letter-spacing:.03em}
+
+  /* form */
+  .form{margin-top:6px;border:1px solid var(--line);border-radius:22px;background:var(--card);padding:22px 18px}
+  .form h3{font-size:19px;font-weight:800;text-align:center;margin-bottom:4px}
+  .form .fsub{font-size:13px;color:var(--muted);text-align:center;margin-bottom:20px;line-height:1.5}
+  .fld{margin-bottom:14px}
+  .fld label{display:block;font-size:12.5px;font-weight:600;color:#cfcfcf;margin-bottom:7px;letter-spacing:.01em}
+  .fld label .req{color:var(--acc)}
+  .fld input,.fld select{width:100%;background:var(--card2);border:1px solid var(--line);border-radius:12px;
+    color:#fff;font-family:var(--font);font-size:15px;padding:13px 14px;outline:none;transition:border-color .2s}
+  .fld input::placeholder{color:#565656}
+  .fld input:focus,.fld select:focus{border-color:var(--acc)}
+  .fld select{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%239a9a9a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M6 9l6 6 6-6'/></svg>");background-repeat:no-repeat;background-position:right 12px center}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+  /* file upload */
+  .drop{position:relative;border:1.5px dashed rgba(var(--accRGB),.4);border-radius:14px;background:rgba(var(--accRGB),.04);
+    padding:20px 14px;text-align:center;cursor:pointer;transition:border-color .2s,background .2s}
+  .drop:hover{border-color:var(--acc);background:rgba(var(--accRGB),.07)}
+  .drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+  .drop .ic{width:34px;height:34px;margin:0 auto 8px;color:var(--acc)}
+  .drop .dt{font-size:14px;font-weight:600}
+  .drop .dd{font-size:12px;color:var(--faint);margin-top:3px}
+  .drop.has{border-style:solid;border-color:var(--acc);background:rgba(var(--accRGB),.08)}
+  .preview{display:none;margin-top:12px;position:relative}
+  .preview.show{display:block}
+  .preview img{width:100%;max-height:220px;object-fit:contain;border-radius:12px;border:1px solid var(--line);background:#000}
+  .preview .rm{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.7);border:1px solid var(--line);color:#fff;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+
+  .btn{width:100%;border:none;cursor:pointer;background:var(--acc);color:#0a0a0a;border-radius:13px;
+    font-family:var(--font);font-weight:700;font-size:16px;padding:16px;margin-top:8px;display:flex;align-items:center;justify-content:center;gap:9px;
+    box-shadow:0 10px 30px rgba(var(--accRGB),.3);transition:transform .15s,opacity .2s}
+  .btn:active{transform:scale(.985)}
+  .btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+  .btn svg{width:19px;height:19px}
+
+  .msg{margin-top:12px;font-size:13px;text-align:center;line-height:1.5;display:none}
+  .msg.show{display:block}
+  .msg.err{color:#ff7a6e}
+  .msg.ok{color:var(--acc)}
+
+  /* success card */
+  .done{display:none;text-align:center;border:1px solid var(--line);border-radius:22px;background:var(--card);padding:34px 22px;margin-top:6px}
+  .done.show{display:block;animation:fadeUp .5s ease both}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  .done .seal{width:70px;height:70px;border-radius:50%;border:1.5px solid var(--acc);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;box-shadow:0 0 30px rgba(var(--accRGB),.3)}
+  .done .seal svg{width:34px;height:34px;color:var(--acc)}
+  .done h3{font-size:22px;font-weight:800;margin-bottom:10px}
+  .done p{font-size:14px;color:var(--muted);line-height:1.6;max-width:320px;margin:0 auto}
+  .done .again{margin-top:20px;display:inline-block;font-size:13px;color:var(--acc);font-weight:600;cursor:pointer;border-bottom:1px solid rgba(var(--accRGB),.4);padding-bottom:1px}
+
+  /* disclaimer / footer */
+  .disc{margin:34px auto 0;border:1px solid var(--line-soft);border-radius:16px;background:rgba(255,255,255,.02);padding:16px 16px;font-size:11.5px;color:var(--faint);line-height:1.6}
+  .disc b{color:#b8b8b8;font-weight:600}
+  .foot{text-align:center;color:var(--faint);font-size:12px;margin-top:26px;padding-bottom:10px}
+  .foot .adminlink{display:inline-block;margin-top:10px;color:#444;font-size:11px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+  .foot .adminlink:hover{color:var(--muted)}
+
+  /* ===================== ADMIN ===================== */
+  #admin{display:none}
+  .adwrap{max-width:1000px;margin:0 auto;padding:22px 16px 80px;position:relative;z-index:2}
+  .adtop{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px;flex-wrap:wrap}
+  .adtop .tt{font-size:20px;font-weight:800}
+  .adtop .tt small{display:block;font-size:12px;color:var(--faint);font-weight:500;letter-spacing:.04em;text-transform:uppercase}
+  .gbtn{border:1px solid var(--line);background:var(--card);color:#fff;border-radius:11px;padding:11px 16px;font-family:var(--font);font-weight:600;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:9px}
+  .gbtn:hover{border-color:var(--acc)}
+  .gbtn.sm{padding:8px 12px;font-size:13px}
+
+  .login{max-width:380px;margin:12vh auto 0;text-align:center;border:1px solid var(--line);border-radius:22px;background:var(--card);padding:36px 26px;position:relative;z-index:2}
+  .login .lk{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);font-weight:700;margin-bottom:10px}
+  .login h2{font-size:22px;font-weight:800;margin-bottom:8px}
+  .login p{font-size:13.5px;color:var(--muted);margin-bottom:22px;line-height:1.5}
+  .login .err{color:#ff7a6e;font-size:13px;margin-top:14px;display:none}
+  .login .err.show{display:block}
+
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin-bottom:22px}
+  .stat{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:15px 16px}
+  .stat .sv{font-size:26px;font-weight:800;letter-spacing:-.02em}
+  .stat .sl{font-size:11px;color:var(--faint);text-transform:uppercase;letter-spacing:.08em;margin-top:4px;font-weight:600}
+  .stat.acc .sv{color:var(--acc)}
+
+  .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+  .tabs{display:flex;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:4px}
+  .tab{border:none;background:transparent;color:var(--muted);font-family:var(--font);font-weight:600;font-size:13px;padding:8px 13px;border-radius:8px;cursor:pointer}
+  .tab.on{background:rgba(var(--accRGB),.14);color:var(--acc)}
+  .search{flex:1;min-width:140px;background:var(--card);border:1px solid var(--line);border-radius:11px;color:#fff;font-family:var(--font);font-size:14px;padding:10px 13px;outline:none}
+  .search:focus{border-color:var(--acc)}
+
+  .row{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:14px 15px;margin-bottom:10px}
+  .row .rh{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+  .row .nm{font-size:16px;font-weight:700}
+  .row .em{font-size:13px;color:var(--muted);margin-top:2px;word-break:break-all}
+  .row .meta{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}
+  .chip{font-size:12px;border:1px solid var(--line);border-radius:8px;padding:4px 9px;color:#cfcfcf;background:var(--card2)}
+  .chip b{color:var(--acc);font-weight:700}
+  .pill{flex:0 0 auto;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:100px;white-space:nowrap}
+  .pill.pend{background:rgba(255,193,72,.14);color:#ffc148;border:1px solid rgba(255,193,72,.35)}
+  .pill.apr{background:rgba(var(--accRGB),.14);color:var(--acc);border:1px solid rgba(var(--accRGB),.4)}
+  .pill.rec{background:rgba(255,107,107,.12);color:#ff7a6e;border:1px solid rgba(255,107,107,.35)}
+  .acts{display:flex;gap:8px;margin-top:13px;flex-wrap:wrap}
+  .act{border:1px solid var(--line);background:var(--card2);color:#fff;font-family:var(--font);font-weight:600;font-size:13px;padding:9px 13px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+  .act.ok{border-color:rgba(var(--accRGB),.45);color:var(--acc)}
+  .act.ok:hover{background:rgba(var(--accRGB),.1)}
+  .act.no{border-color:rgba(255,107,107,.4);color:#ff7a6e}
+  .act.no:hover{background:rgba(255,107,107,.08)}
+  .act.view:hover{border-color:#fff}
+  .rdate{font-size:11px;color:var(--faint);margin-top:10px}
+
+  /* grouped by person */
+  .pcard{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:14px 15px;margin-bottom:10px}
+  .pcard .ph{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .pcard .pn{font-size:15px;font-weight:700}
+  .pcard .pe{font-size:12.5px;color:var(--muted);word-break:break-all}
+  .pcard .pc{display:flex;gap:16px;margin-top:10px}
+  .pcard .pc div{font-size:12px;color:var(--faint)}
+  .pcard .pc b{display:block;font-size:22px;color:#fff;font-weight:800}
+  .pcard .pc b.g{color:var(--acc)}
+
+  .empty{text-align:center;color:var(--faint);padding:40px 20px;font-size:14px}
+
+  /* modal */
+  .modal{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.8);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:20px}
+  .modal.show{display:flex}
+  .modal .mb{max-width:520px;width:100%;max-height:88dvh;overflow:auto;border:1px solid var(--line);border-radius:18px;background:var(--card);padding:18px}
+  .modal .mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+  .modal .mh b{font-size:15px}
+  .modal .x{width:32px;height:32px;border-radius:50%;background:var(--card2);border:1px solid var(--line);color:#fff;font-size:18px;cursor:pointer}
+  .modal img{width:100%;border-radius:12px;background:#000}
+  .modal .mi{font-size:12px;color:var(--faint);margin-top:4px}
+
+  /* draw / sorteo */
+  .draw{border:1px solid rgba(var(--accRGB),.4);border-radius:16px;background:linear-gradient(180deg,rgba(var(--accRGB),.07),rgba(var(--accRGB),.02));padding:18px;margin-bottom:22px}
+  .draw h3{font-size:16px;font-weight:800;margin-bottom:4px}
+  .draw p{font-size:12.5px;color:var(--muted);margin-bottom:14px}
+  .draw .drow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .draw .drow label{font-size:13px;color:#cfcfcf;display:flex;align-items:center;gap:7px}
+  .draw .drow input[type=number]{width:70px;background:var(--card2);border:1px solid var(--line);border-radius:10px;color:#fff;font-family:var(--font);font-size:15px;padding:9px;text-align:center}
+  .draw .drow input[type=checkbox]{width:17px;height:17px;accent-color:var(--acc)}
+  .winners{margin-top:16px;display:none}
+  .winners.show{display:block}
+  .winner{display:flex;align-items:center;gap:12px;border:1px solid rgba(var(--accRGB),.3);border-radius:12px;background:rgba(var(--accRGB),.06);padding:12px 14px;margin-bottom:8px}
+  .winner .wn{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:var(--acc);color:#0a0a0a;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px}
+  .winner .wi{flex:1;min-width:0}
+  .winner .wi b{font-size:15px}
+  .winner .wi span{display:block;font-size:12px;color:var(--muted);word-break:break-all}
+
+  @media(max-width:560px){ .hero h1{font-size:30px} .prize .pv{font-size:34px} }
+</style>
+</head>
+<body>
+<div class="grain"></div>
+<div class="glow g1"></div>
+<div class="glow g2"></div>
+
+<!-- ======================= PÚBLICO ======================= -->
+<div id="public">
+<div class="wrap">
+
+  <div class="hero">
+    <div class="badge rv in"><span class="dot"></span><span>Recompensa de la comunidad</span></div>
+    <h1 class="rv in d1">Gracias por<br>apoyarme. Te lo<br><em>recompenso</em></h1>
+    <p class="sub rv in d2">Cada mes sorteo cuentas de fondeo entre quienes me apoyan usando mi código. Es mi forma de agradecerte — totalmente al azar.</p>
+
+    <div class="prize rv in d2">
+      <div class="pk">Este mes regalo</div>
+      <div class="pv">$1.000.000 <small>USD</small></div>
+      <div class="pd">en cuentas de fondeo · <b>20 cuentas de $50.000</b></div>
+    </div>
+
+    <div class="cdwrap rv in d3">
+      <div class="ey">Sorteo el 23 de diciembre</div>
+      <div class="cd">
+        <div class="cell"><div class="n" id="dd">00</div><div class="l">Días</div></div>
+        <div class="cell"><div class="n" id="hh">00</div><div class="l">Horas</div></div>
+        <div class="cell"><div class="n" id="mm">00</div><div class="l">Min</div></div>
+        <div class="cell"><div class="n" id="ss">00</div><div class="l">Seg</div></div>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <div class="sec-ey rv">Cómo participar</div>
+    <div class="sec-ttl rv d1">Paso a paso para participar</div>
+    <div class="steps">
+      <div class="step rv d1"><div class="sn">1</div><div><div class="st">Apóyame con mi código</div><div class="sd">Al comprar tu cuenta de fondeo, usa mi código <span class="code">HOMIE</span>. Ese apoyo es lo que te da la entrada.</div></div></div>
+      <div class="step rv d2"><div class="sn">2</div><div><div class="st">Regístrate aquí</div><div class="sd">Llena tus datos y sube la captura de tu compra para que pueda verificarla.</div></div></div>
+      <div class="step rv d3"><div class="sn">3</div><div><div class="st">Cada apoyo suma</div><div class="sd">Cada compra con mi código cuenta como una participación. Mientras más me apoyes, más posibilidades tienes.</div></div></div>
+      <div class="step rv d4"><div class="sn">4</div><div><div class="st">Sorteo al azar</div><div class="sd">El 23 de diciembre elijo a los ganadores de forma 100% aleatoria entre los registros verificados.</div></div></div>
+    </div>
+  </section>
+
+  <section style="margin-top:30px">
+    <!-- FORM -->
+    <form class="form rv" id="regForm" autocomplete="on">
+      <h3>Registra tu participación</h3>
+      <p class="fsub">Verifico cada registro manualmente. Sin captura de la compra no se puede participar.</p>
+
+      <div class="fld">
+        <label>Nombre completo <span class="req">*</span></label>
+        <input type="text" id="nombre" placeholder="Tu nombre y apellido" required maxlength="80">
+      </div>
+      <div class="fld">
+        <label>Correo electrónico <span class="req">*</span></label>
+        <input type="email" id="email" placeholder="tucorreo@ejemplo.com" required maxlength="120">
+      </div>
+      <div class="fld">
+        <label>WhatsApp <span class="req">*</span></label>
+        <input type="tel" id="whatsapp" placeholder="+57 300 000 0000" required maxlength="30">
+      </div>
+      <div class="two">
+        <div class="fld">
+          <label>Empresa de fondeo <span class="req">*</span></label>
+          <select id="empresa" required>
+            <option value="" disabled selected>Elige…</option>
+            <option>APEX</option>
+            <option>Topstep</option>
+            <option>Alpha Futures</option>
+            <option>Tradeify</option>
+            <option>Lucid</option>
+            <option>Bulenox</option>
+            <option>Otra</option>
+          </select>
+        </div>
+        <div class="fld">
+          <label>Tamaño de cuenta <span class="req">*</span></label>
+          <select id="tamano" required>
+            <option value="" disabled selected>Elige…</option>
+            <option>$25.000</option>
+            <option>$50.000</option>
+            <option>$100.000</option>
+            <option>$150.000</option>
+            <option>$250.000</option>
+            <option>$300.000</option>
+            <option>Otro</option>
+          </select>
+        </div>
+      </div>
+      <div class="fld">
+        <label>N° de orden / factura <span style="color:var(--faint);font-weight:400">(opcional)</span></label>
+        <input type="text" id="orden" placeholder="Si lo tienes a la mano" maxlength="60">
+      </div>
+
+      <div class="fld">
+        <label>Captura de la compra <span class="req">*</span></label>
+        <div class="drop" id="drop">
+          <input type="file" id="foto" accept="image/*" required>
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></svg>
+          <div class="dt">Toca para subir tu captura</div>
+          <div class="dd">La foto que muestre tu compra con el código</div>
+        </div>
+        <div class="preview" id="preview">
+          <img id="previewImg" alt="Captura">
+          <button type="button" class="rm" id="rmFoto">×</button>
+        </div>
+      </div>
+
+      <button type="submit" class="btn" id="submitBtn">
+        Registrar mi participación
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </button>
+      <div class="msg" id="formMsg"></div>
+    </form>
+
+    <!-- SUCCESS -->
+    <div class="done" id="doneCard">
+      <div class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+      <h3>¡Registro recibido!</h3>
+      <p>Voy a verificar tu compra con la captura que subiste. Cuando la apruebe, tu participación queda confirmada para el sorteo del 23 de diciembre. ¡Gracias por apoyarme!</p>
+      <span class="again" id="againBtn">Registrar otra compra</span>
+    </div>
+
+    <div class="disc rv">
+      <b>Sobre este sorteo:</b> es una iniciativa 100% personal de @soyhomie para agradecer a su comunidad. No está afiliado, patrocinado ni avalado por ninguna empresa de fondeo. Es un reconocimiento aleatorio por tu apoyo; comprar una cuenta no garantiza ningún premio. Participan únicamente los registros verificados.
+    </div>
+
+    <div class="foot">
+      NQ PROJECT · @soyhomie
+      <br><span class="adminlink" id="toAdmin">Administrador</span>
+    </div>
+  </section>
+
+</div>
+</div>
+
+<!-- ======================= ADMIN ======================= -->
+<div id="admin">
+  <!-- login -->
+  <div class="login" id="loginView">
+    <div class="lk">Panel privado</div>
+    <h2>Administrador</h2>
+    <p>Inicia sesión con tu cuenta autorizada para ver y aprobar los registros del sorteo.</p>
+    <button class="gbtn" id="googleBtn" style="margin:0 auto">
+      <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.9 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.3 6.1 29.4 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.3-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.3 6.1 29.4 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 10-2 13.6-5.2l-6.3-5.3C29.2 35 26.7 36 24 36c-5.3 0-9.7-3.1-11.3-7.6l-6.5 5C9.6 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.1-4 5.5l6.3 5.3C41.5 36.4 44 30.8 44 24c0-1.3-.1-2.3-.4-3.5z"/></svg>
+      Entrar con Google
+    </button>
+    <div class="err" id="loginErr"></div>
+  </div>
+
+  <!-- panel -->
+  <div class="adwrap" id="panelView" style="display:none">
+    <div class="adtop">
+      <div class="tt">Sorteo · Registros<small id="who"></small></div>
+      <div style="display:flex;gap:8px">
+        <button class="gbtn sm" id="reloadBtn">Actualizar</button>
+        <button class="gbtn sm" id="logoutBtn">Salir</button>
+      </div>
+    </div>
+
+    <div class="stats" id="stats"></div>
+
+    <div class="draw">
+      <h3>🎲 Realizar el sorteo</h3>
+      <p>Elige ganadores al azar entre las participaciones <b>aprobadas</b>. Cada participación aprobada es una boleta (más compras = más chance).</p>
+      <div class="drow">
+        <label>Ganadores: <input type="number" id="nWin" value="20" min="1" max="200"></label>
+        <label><input type="checkbox" id="uniqPerson" checked> Un premio por persona</label>
+        <button class="gbtn sm" id="drawBtn" style="border-color:rgba(var(--accRGB),.5);color:var(--acc)">Sortear</button>
+      </div>
+      <div class="winners" id="winners"></div>
+    </div>
+
+    <div class="toolbar">
+      <div class="tabs">
+        <button class="tab on" data-f="todos">Todos</button>
+        <button class="tab" data-f="pendiente">Pendientes</button>
+        <button class="tab" data-f="aprobado">Aprobados</button>
+        <button class="tab" data-f="rechazado">Rechazados</button>
+        <button class="tab" data-f="personas">Por persona</button>
+      </div>
+      <input class="search" id="search" placeholder="Buscar por nombre o correo…">
+    </div>
+
+    <div id="list"></div>
+  </div>
+</div>
+
+<!-- modal comprobante -->
+<div class="modal" id="modal">
+  <div class="mb">
+    <div class="mh"><b id="modalName">Comprobante</b><button class="x" id="modalX">×</button></div>
+    <img id="modalImg" alt="Comprobante">
+    <div class="mi" id="modalInfo"></div>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getFirestore, collection, addDoc, setDoc, doc, getDoc, getDocs, updateDoc, query, orderBy, serverTimestamp }
+  from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut }
+  from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+
+/* ===== CONFIG (reusa el proyecto nq-postulaciones) ===== */
+const firebaseConfig = {
+  apiKey: "AIzaSyDk4N2HXdiFzRYBXOgjxNs2t34uDBpVi4I",
+  authDomain: "nq-postulaciones.firebaseapp.com",
+  projectId: "nq-postulaciones",
+  storageBucket: "nq-postulaciones.firebasestorage.app",
+  messagingSenderId: "191712162801",
+  appId: "1:191712162801:web:fa7adbc9abcff228a2ca50"
+};
+/* ===== CORREOS ADMIN (puedes agregar más) ===== */
+const ADMIN_EMAILS = ["serna9940@gmail.com"];
+/* ===== Colecciones ===== */
+const COL = "sorteo";        // datos del registro
+const COL_IMG = "sorteo_fotos"; // captura (base64) por separado
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const auth = getAuth(app);
+
+/* ---------- Countdown (23 dic 2026, hora Colombia) ---------- */
+const target = new Date('2026-12-23T20:00:00-05:00').getTime();
+function tick(){
+  const now=Date.now(); let d=Math.max(0,target-now);
+  const dd=Math.floor(d/86400000); d-=dd*86400000;
+  const hh=Math.floor(d/3600000); d-=hh*3600000;
+  const mm=Math.floor(d/60000); d-=mm*60000;
+  const ss=Math.floor(d/1000);
+  const p=n=>String(n).padStart(2,'0');
+  const set=(id,v)=>{const e=document.getElementById(id); if(e) e.textContent=v;};
+  set('dd',p(dd)); set('hh',p(hh)); set('mm',p(mm)); set('ss',p(ss));
+}
+tick(); setInterval(tick,1000);
+
+/* ---------- Reveal on scroll ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+/* ================= ROUTING público / admin ================= */
+const pub=document.getElementById('public'), adm=document.getElementById('admin');
+function route(){
+  if(location.hash==='#admin'){ pub.style.display='none'; adm.style.display='block'; initAdmin(); }
+  else { pub.style.display='block'; adm.style.display='none'; }
+}
+document.getElementById('toAdmin').onclick=()=>{ location.hash='#admin'; };
+window.addEventListener('hashchange', route);
+
+/* ================= FORM: compresión + envío ================= */
+const fileInput=document.getElementById('foto'), drop=document.getElementById('drop');
+const preview=document.getElementById('preview'), previewImg=document.getElementById('previewImg');
+let fotoData=null;
+
+function compress(file){
+  return new Promise((res,rej)=>{
+    const fr=new FileReader();
+    fr.onload=()=>{ const img=new Image();
+      img.onload=()=>{
+        let {width:w,height:h}=img; const m=Math.max(w,h); const s=Math.min(1,1100/m);
+        const cw=Math.round(w*s), ch=Math.round(h*s);
+        const c=document.createElement('canvas'); c.width=cw; c.height=ch;
+        c.getContext('2d').drawImage(img,0,0,cw,ch);
+        let q=0.72, data=c.toDataURL('image/jpeg',q);
+        while(data.length>720000 && q>0.3){ q-=0.1; data=c.toDataURL('image/jpeg',q); }
+        res(data);
+      };
+      img.onerror=()=>rej(new Error('No pude leer la imagen'));
+      img.src=fr.result;
+    };
+    fr.onerror=()=>rej(new Error('No pude leer el archivo'));
+    fr.readAsDataURL(file);
+  });
+}
+fileInput.addEventListener('change', async e=>{
+  const f=e.target.files[0]; if(!f) return;
+  if(!f.type.startsWith('image/')){ showMsg('Sube una imagen válida.','err'); return; }
+  try{
+    fotoData=await compress(f);
+    previewImg.src=fotoData; preview.classList.add('show'); drop.classList.add('has');
+    drop.querySelector('.dt').textContent='Captura cargada ✓';
+  }catch(err){ showMsg('No pude procesar la imagen, intenta con otra.','err'); }
+});
+document.getElementById('rmFoto').onclick=()=>{
+  fotoData=null; fileInput.value=''; preview.classList.remove('show'); drop.classList.remove('has');
+  drop.querySelector('.dt').textContent='Toca para subir tu captura';
+};
+
+const formMsg=document.getElementById('formMsg');
+function showMsg(t,type){ formMsg.textContent=t; formMsg.className='msg show '+(type||''); }
+
+document.getElementById('regForm').addEventListener('submit', async e=>{
+  e.preventDefault();
+  const nombre=val('nombre'), email=val('email'), whatsapp=val('whatsapp'),
+        empresa=val('empresa'), tamano=val('tamano'), orden=val('orden');
+  if(!nombre||!email||!whatsapp||!empresa||!tamano){ showMsg('Completa todos los campos obligatorios.','err'); return; }
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ showMsg('Revisa tu correo.','err'); return; }
+  if(!fotoData){ showMsg('Debes subir la captura de tu compra para participar.','err'); return; }
+
+  const btn=document.getElementById('submitBtn');
+  btn.disabled=true; btn.textContent='Enviando…'; showMsg('','');
+  try{
+    const ref=await addDoc(collection(db,COL), {
+      nombre, email, emailLower:email.toLowerCase().trim(), whatsapp, empresa, tamano, orden,
+      estado:'pendiente', createdAt:serverTimestamp(), fecha:new Date().toISOString()
+    });
+    await setDoc(doc(db,COL_IMG,ref.id), { foto:fotoData });
+    document.getElementById('regForm').style.display='none';
+    document.getElementById('doneCard').classList.add('show');
+    window.scrollTo({top:0,behavior:'smooth'});
+  }catch(err){
+    console.error(err);
+    showMsg('Hubo un error al enviar. Revisa tu conexión e inténtalo de nuevo.','err');
+    btn.disabled=false; btn.innerHTML='Registrar mi participación <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>';
+  }
+});
+document.getElementById('againBtn').onclick=()=>{ location.reload(); };
+function val(id){ return (document.getElementById(id).value||'').trim(); }
+
+/* ================= ADMIN ================= */
+let adminInit=false, allRows=[], curFilter='todos';
+function initAdmin(){
+  if(adminInit) return; adminInit=true;
+  onAuthStateChanged(auth, user=>{
+    const login=document.getElementById('loginView'), panel=document.getElementById('panelView');
+    if(user && ADMIN_EMAILS.includes((user.email||'').toLowerCase())){
+      login.style.display='none'; panel.style.display='block';
+      document.getElementById('who').textContent=user.email;
+      loadData();
+    } else if(user){
+      document.getElementById('loginErr').textContent='Esta cuenta ('+user.email+') no está autorizada.';
+      document.getElementById('loginErr').classList.add('show');
+      signOut(auth); login.style.display='block'; panel.style.display='none';
+    } else {
+      login.style.display='block'; panel.style.display='none';
+    }
+  });
+}
+document.getElementById('googleBtn').onclick=async()=>{
+  try{ await signInWithPopup(auth, new GoogleAuthProvider()); }
+  catch(err){ document.getElementById('loginErr').textContent='No se pudo iniciar sesión: '+err.message; document.getElementById('loginErr').classList.add('show'); }
+};
+document.getElementById('logoutBtn').onclick=()=>signOut(auth);
+document.getElementById('reloadBtn').onclick=()=>loadData();
+
+async function loadData(){
+  const list=document.getElementById('list'); list.innerHTML='<div class="empty">Cargando…</div>';
+  try{
+    const snap=await getDocs(query(collection(db,COL), orderBy('createdAt','desc')));
+    allRows=[]; snap.forEach(d=>allRows.push({id:d.id,...d.data()}));
+    renderStats(); renderList();
+  }catch(err){
+    console.error(err);
+    list.innerHTML='<div class="empty">Error al cargar. Revisa las reglas de Firestore y tu conexión.<br><small>'+err.message+'</small></div>';
+  }
+}
+function renderStats(){
+  const total=allRows.length;
+  const pend=allRows.filter(r=>r.estado==='pendiente').length;
+  const apr=allRows.filter(r=>r.estado==='aprobado').length;
+  const rec=allRows.filter(r=>r.estado==='rechazado').length;
+  const personas=new Set(allRows.map(r=>(r.emailLower||r.email||'').toLowerCase())).size;
+  const s=(v,l,acc)=>'<div class="stat'+(acc?' acc':'')+'"><div class="sv">'+v+'</div><div class="sl">'+l+'</div></div>';
+  document.getElementById('stats').innerHTML =
+    s(total,'Registros')+s(pend,'Pendientes')+s(apr,'Aprobados',true)+s(rec,'Rechazados')+
+    s(personas,'Personas')+s(apr,'Boletas en sorteo',true);
+}
+function esc(t){ return (t||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function fmtDate(r){
+  let d=null; if(r.createdAt&&r.createdAt.seconds) d=new Date(r.createdAt.seconds*1000);
+  else if(r.fecha) d=new Date(r.fecha);
+  if(!d||isNaN(d)) return '';
+  return d.toLocaleString('es-CO',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+}
+const pillClass={pendiente:'pend',aprobado:'apr',rechazado:'rec'};
+const pillText={pendiente:'Pendiente',aprobado:'Aprobado',rechazado:'Rechazado'};
+
+function renderList(){
+  const list=document.getElementById('list');
+  const term=(document.getElementById('search').value||'').toLowerCase().trim();
+  if(curFilter==='personas'){ renderPersonas(term); return; }
+  let rows=allRows.slice();
+  if(curFilter!=='todos') rows=rows.filter(r=>r.estado===curFilter);
+  if(term) rows=rows.filter(r=>((r.nombre||'')+' '+(r.email||'')).toLowerCase().includes(term));
+  if(!rows.length){ list.innerHTML='<div class="empty">No hay registros aquí.</div>'; return; }
+  list.innerHTML=rows.map(r=>{
+    const st=r.estado||'pendiente';
+    return '<div class="row">'+
+      '<div class="rh"><div><div class="nm">'+esc(r.nombre)+'</div><div class="em">'+esc(r.email)+'</div></div>'+
+      '<span class="pill '+(pillClass[st]||'pend')+'">'+(pillText[st]||st)+'</span></div>'+
+      '<div class="meta">'+
+        '<span class="chip">📱 '+esc(r.whatsapp||'—')+'</span>'+
+        '<span class="chip">🏦 <b>'+esc(r.empresa||'—')+'</b></span>'+
+        '<span class="chip">💰 '+esc(r.tamano||'—')+'</span>'+
+        (r.orden?'<span class="chip">🧾 '+esc(r.orden)+'</span>':'')+
+      '</div>'+
+      '<div class="acts">'+
+        '<button class="act view" data-id="'+r.id+'" data-view>👁 Ver comprobante</button>'+
+        (st!=='aprobado'?'<button class="act ok" data-id="'+r.id+'" data-ok>✓ Aprobar</button>':'')+
+        (st!=='rechazado'?'<button class="act no" data-id="'+r.id+'" data-no>✕ Rechazar</button>':'')+
+      '</div>'+
+      '<div class="rdate">'+fmtDate(r)+'</div>'+
+    '</div>';
+  }).join('');
+  list.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>viewFoto(b.dataset.id));
+  list.querySelectorAll('[data-ok]').forEach(b=>b.onclick=()=>setEstado(b.dataset.id,'aprobado'));
+  list.querySelectorAll('[data-no]').forEach(b=>b.onclick=()=>setEstado(b.dataset.id,'rechazado'));
+}
+function renderPersonas(term){
+  const list=document.getElementById('list');
+  const map={};
+  allRows.forEach(r=>{ const k=(r.emailLower||r.email||'').toLowerCase(); if(!k) return;
+    if(!map[k]) map[k]={nombre:r.nombre,email:r.email,total:0,apr:0,pend:0};
+    map[k].total++; if(r.estado==='aprobado') map[k].apr++; if(r.estado==='pendiente') map[k].pend++;
+  });
+  let arr=Object.values(map).sort((a,b)=>b.apr-a.apr||b.total-a.total);
+  if(term) arr=arr.filter(p=>((p.nombre||'')+' '+(p.email||'')).toLowerCase().includes(term));
+  if(!arr.length){ list.innerHTML='<div class="empty">Sin personas.</div>'; return; }
+  list.innerHTML=arr.map(p=>'<div class="pcard"><div class="ph"><div><div class="pn">'+esc(p.nombre)+'</div><div class="pe">'+esc(p.email)+'</div></div></div>'+
+    '<div class="pc">'+
+      '<div><b class="g">'+p.apr+'</b>Boletas (aprob.)</div>'+
+      '<div><b>'+p.total+'</b>Compras totales</div>'+
+      '<div><b>'+p.pend+'</b>Pendientes</div>'+
+    '</div></div>').join('');
+}
+async function setEstado(id,estado){
+  try{ await updateDoc(doc(db,COL,id),{estado}); const r=allRows.find(x=>x.id===id); if(r) r.estado=estado; renderStats(); renderList(); }
+  catch(err){ alert('No se pudo actualizar: '+err.message); }
+}
+async function viewFoto(id){
+  const r=allRows.find(x=>x.id===id);
+  document.getElementById('modalName').textContent=r?r.nombre:'Comprobante';
+  document.getElementById('modalInfo').textContent=r?(r.empresa+' · '+r.tamano+' · '+r.email):'';
+  document.getElementById('modalImg').removeAttribute('src');
+  document.getElementById('modal').classList.add('show');
+  try{
+    const snap=await getDoc(doc(db,COL_IMG,id));
+    if(snap.exists()&&snap.data().foto) document.getElementById('modalImg').src=snap.data().foto;
+    else document.getElementById('modalInfo').textContent='(Sin comprobante guardado)';
+  }catch(err){ document.getElementById('modalInfo').textContent='Error al cargar la imagen: '+err.message; }
+}
+document.getElementById('modalX').onclick=()=>document.getElementById('modal').classList.remove('show');
+document.getElementById('modal').onclick=e=>{ if(e.target.id==='modal') document.getElementById('modal').classList.remove('show'); };
+
+/* tabs + search */
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on')); t.classList.add('on');
+  curFilter=t.dataset.f; renderList();
+});
+document.getElementById('search').oninput=()=>renderList();
+
+/* sorteo */
+document.getElementById('drawBtn').onclick=()=>{
+  const n=Math.max(1,parseInt(document.getElementById('nWin').value)||1);
+  const uniq=document.getElementById('uniqPerson').checked;
+  let pool=allRows.filter(r=>r.estado==='aprobado');
+  if(!pool.length){ alert('No hay participaciones aprobadas todavía.'); return; }
+  const winners=[], used=new Set();
+  pool=pool.slice();
+  while(winners.length<n && pool.length){
+    const i=Math.floor(Math.random()*pool.length);
+    const w=pool[i];
+    const key=(w.emailLower||w.email||'').toLowerCase();
+    if(uniq){
+      if(used.has(key)){ pool=pool.filter(x=>((x.emailLower||x.email||'').toLowerCase())!==key); continue; }
+      used.add(key);
+    }
+    winners.push(w); pool.splice(i,1);
+  }
+  const box=document.getElementById('winners');
+  box.innerHTML='<div style="font-size:13px;color:var(--acc);font-weight:700;margin-bottom:10px">🏆 '+winners.length+' ganador(es) · '+new Date().toLocaleString('es-CO')+'</div>'+
+    winners.map((w,i)=>'<div class="winner"><div class="wn">'+(i+1)+'</div><div class="wi"><b>'+esc(w.nombre)+'</b><span>'+esc(w.email)+' · '+esc(w.whatsapp||'')+' · '+esc(w.empresa)+' '+esc(w.tamano)+'</span></div></div>').join('');
+  box.classList.add('show');
+};
+
+route();
+</script>
+</body>
+</html>
