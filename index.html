@@ -7,14 +7,20 @@
 <title>NQ PROJECT</title>
 <style>
   :root{
-    --bg:#000;--ink:#fff;--muted:#8a8a8a;--line:rgba(255,255,255,.22);
-    --hero-h:56dvh;--pad:24px;--font:"Helvetica Neue", Helvetica, Arial, sans-serif;--kick:#53FC18;
+    --bg:#08090b;--ink:#fff;--muted:#8a8a8a;--line:rgba(255,255,255,.22);
+    --hero-h:56dvh;--pad:24px;--font:"Helvetica Neue", Helvetica, Arial, sans-serif;--kick:#f6851f;
   }
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{min-height:100%}
   body{background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased}
 
-  .app{position:relative;min-height:100dvh;width:100%;max-width:480px;margin:0 auto;background:var(--bg);
+  .app{position:relative;min-height:100dvh;width:100%;max-width:480px;margin:0 auto;
+    background:
+      radial-gradient(80% 30% at 50% 78%, rgba(246,133,31,.13), transparent 72%),
+      radial-gradient(45% 22% at 4% 90%, rgba(246,133,31,.09), transparent 72%),
+      radial-gradient(45% 22% at 98% 64%, rgba(246,133,31,.09), transparent 72%),
+      radial-gradient(60% 26% at 50% 100%, rgba(246,133,31,.08), transparent 75%),
+      var(--bg);
     display:flex;flex-direction:column;overflow:hidden;animation:appIn .7s ease both}
   @keyframes appIn{from{opacity:0}to{opacity:1}}
 
@@ -23,10 +29,11 @@
   .hero{position:relative;z-index:1;flex:0 0 var(--hero-h);overflow:hidden;background:#f3f3f3}
   .hero img{width:100%;height:100%;object-fit:cover;object-position:50% 6%;display:block;filter:contrast(1.03) saturate(1.04)}
   .hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:55%;
-    background:linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,.35) 50%, #000 100%);pointer-events:none}
+    background:linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,.35) 50%, #08090b 100%);pointer-events:none}
 
   .content{position:relative;z-index:1;flex:1 1 auto;display:flex;flex-direction:column;
-    padding:18px var(--pad) calc(26px + env(safe-area-inset-bottom))}
+    padding:18px var(--pad) calc(26px + env(safe-area-inset-bottom));
+    background:linear-gradient(180deg,#08090b 0, rgba(8,9,11,0) 160px)}
   .content>*{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
   @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
 
@@ -46,31 +53,31 @@
   .opt{position:relative;display:flex;align-items:center;text-decoration:none;color:#fff;transform-origin:center;max-width:100%;
     border:1px solid var(--line);background:transparent;border-radius:13px;padding:11px 15px;
     transition:transform .4s cubic-bezier(.2,.7,.2,1), border-color .35s ease, background .35s ease, box-shadow .35s ease}
-  .opt.active{transform:scale(1.045);border-color:rgba(255,255,255,.22);background:rgba(255,255,255,.08);box-shadow:0 10px 30px rgba(0,0,0,.45)}
-  @media(hover:hover){.opt:hover{border-color:rgba(255,255,255,.5)}}
+  .opt.active{transform:scale(1.045);border-color:rgba(246,133,31,.45);background:rgba(246,133,31,.1);box-shadow:0 10px 30px rgba(0,0,0,.45)}
+  @media(hover:hover){.opt:hover{border-color:rgba(246,133,31,.6)}}
 
   /* contorno de luz que recorre el borde (solo el botón activo) */
   .opt.active::after{
     content:"";position:absolute;inset:0;border-radius:inherit;padding:1.7px;pointer-events:none;
     background:conic-gradient(from var(--ang),
-      rgba(255,255,255,0) 0deg, rgba(255,255,255,0) 245deg,
-      rgba(255,255,255,.12) 300deg, rgba(255,255,255,.85) 345deg, #ffffff 360deg);
+      rgba(246,133,31,0) 0deg, rgba(246,133,31,0) 245deg,
+      rgba(246,133,31,.15) 300deg, rgba(255,177,90,.9) 345deg, #f6851f 360deg);
     -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
     -webkit-mask-composite:xor; mask-composite:exclude;
-    filter:drop-shadow(0 0 4px rgba(255,255,255,.75));
+    filter:drop-shadow(0 0 5px rgba(246,133,31,.8));
     animation:travel 2.6s linear infinite;
   }
   @keyframes travel{to{--ang:360deg}}
 
   /* mentoría destacada */
-  .opt.feat{border-color:rgba(255,255,255,.3)}
+  .opt.feat{border-color:rgba(246,133,31,.4)}
   .opt.feat .t{font-size:clamp(20px,5.2vw,24px)}
   /* mientras espera su turno, su contorno se intensifica poco a poco */
   .opt.feat:not(.active){animation:charge 6s ease-in forwards}
   @keyframes charge{
-    0%{border-color:rgba(255,255,255,.25);box-shadow:0 0 0 0 rgba(255,255,255,0)}
-    60%{border-color:rgba(255,255,255,.7);box-shadow:0 0 0 1px rgba(255,255,255,.5), 0 0 20px rgba(255,255,255,.25)}
-    100%{border-color:#ffffff;box-shadow:0 0 0 1.5px rgba(255,255,255,.85), 0 0 40px rgba(255,255,255,.48)}
+    0%{border-color:rgba(246,133,31,.25);box-shadow:0 0 0 0 rgba(246,133,31,0)}
+    60%{border-color:rgba(246,133,31,.7);box-shadow:0 0 0 1px rgba(246,133,31,.5), 0 0 20px rgba(246,133,31,.25)}
+    100%{border-color:#f6851f;box-shadow:0 0 0 1.5px rgba(246,133,31,.85), 0 0 40px rgba(246,133,31,.48)}
   }
 
   .opt .ar{flex:0 0 auto;width:0;opacity:0;overflow:hidden;display:inline-flex;align-items:center;
@@ -79,6 +86,11 @@
   .opt .logo{flex:0 0 auto;width:34px;height:34px;border-radius:9px;overflow:hidden;margin-right:13px;display:inline-flex;border:1px solid var(--line)}
   .opt .logo img{width:100%;height:100%;object-fit:cover;display:block}
   .opt.active .ar{width:38px;opacity:1}
+  .opt .lico{flex:0 0 auto;width:34px;height:34px;border-radius:9px;margin-right:13px;display:inline-flex;align-items:center;justify-content:center;background:rgba(255,255,255,.06);border:1px solid var(--line);color:#fff}
+  .opt .lico svg{width:20px;height:20px}
+  #b-salaenvivo .lico{background:rgba(45,140,255,.14);border:1px solid rgba(45,140,255,.5);color:#2D8CFF}
+  #b-comunidad .lico{background:rgba(37,211,102,.14);border:1px solid rgba(37,211,102,.5);color:#25D366}
+  #b-youtube .lico{background:rgba(255,45,45,.12);border:1px solid rgba(255,45,45,.5);color:#FF0000}
 
   .opt .body{display:flex;flex-direction:column;gap:3px;min-width:0}
   .opt .t{font-weight:500;font-size:clamp(18px,4.8vw,22px);letter-spacing:-.01em;line-height:1.12;
@@ -92,8 +104,8 @@
   @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
 
   /* YouTube: pill "En vivo" en rojo */
-  #b-youtube .live{color:#FF2D2D}
-  #b-youtube .live i{background:#FF2D2D;box-shadow:0 0 8px #FF2D2D}
+  #b-youtube .live{color:#f6851f}
+  #b-youtube .live i{background:#f6851f;box-shadow:0 0 8px #f6851f}
 
   .foot{margin-top:auto;padding-top:24px;text-align:center;font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:#5a5a5a;font-weight:600;animation-delay:.6s}
 
@@ -102,16 +114,16 @@
     *{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.05ms !important}
   }
 
-  .opt.sorteo{border-color:rgba(180,255,57,.45);background:linear-gradient(180deg,rgba(180,255,57,.08),transparent);box-shadow:0 10px 34px rgba(180,255,57,.1)}
-  .opt.sorteo .sico{flex:0 0 auto;width:34px;height:34px;border-radius:9px;margin-right:13px;display:inline-flex;align-items:center;justify-content:center;background:rgba(180,255,57,.14);border:1px solid rgba(180,255,57,.4);color:#b4ff39}
+  .opt.sorteo{border-color:rgba(246,133,31,.45);background:linear-gradient(180deg,rgba(246,133,31,.08),transparent);box-shadow:0 10px 34px rgba(246,133,31,.1)}
+  .opt.sorteo .sico{flex:0 0 auto;width:34px;height:34px;border-radius:9px;margin-right:13px;display:inline-flex;align-items:center;justify-content:center;background:rgba(246,133,31,.14);border:1px solid rgba(246,133,31,.4);color:#f6851f}
   .opt.sorteo .sico svg{width:20px;height:20px}
-  .opt.sorteo .free{color:#b4ff39;border-color:rgba(180,255,57,.5);background:rgba(180,255,57,.12)}
+  .opt.sorteo .free{color:#f6851f;border-color:rgba(246,133,31,.5);background:rgba(246,133,31,.12)}
 
   .copy-code{cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:border-color .2s,color .2s,background .2s}
   .copy-code:hover{border-color:rgba(255,255,255,.55)}
   .copy-code .cc-ic{width:12px;height:12px;opacity:.75;flex:0 0 auto}
-  .copy-code.copied{color:#b4ff39;border-color:rgba(180,255,57,.55);background:rgba(180,255,57,.12)}
-  .copy-code:focus-visible{outline:2px solid rgba(180,255,57,.6);outline-offset:2px}
+  .copy-code.copied{color:#f6851f;border-color:rgba(246,133,31,.55);background:rgba(246,133,31,.12)}
+  .copy-code:focus-visible{outline:2px solid rgba(246,133,31,.6);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -125,21 +137,25 @@
     <div class="focus" id="focus">
       <a class="opt feat sorteo" id="b-sorteo">
         <span class="sico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7S8.5 7 7 5.5 7.5 2 9 2s3 5 3 5zM12 7s3.5 0 5-1.5S16.5 2 15 2s-3 5-3 5z"/></svg></span>
-        <span class="body"><span class="t">Sorteo $1.000.000 <span class="free">Nuevo</span></span><span class="s">20 cuentas de fondeo · 23 de diciembre</span></span>
+        <span class="body"><span class="t">Sorteo 20 cuentas <span class="free">Nuevo</span></span><span class="s">Regístrate · 23 de diciembre</span></span>
       </a>
       <a class="opt feat" id="b-mentoria">
-        <span class="ar"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h15M13 5l7 7-7 7" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="lico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M7 20V9a2 2 0 0 1 2-2 2 2 0 0 1 2 2v11M7 7V4"/><path d="M15 20V6a2 2 0 0 1 2-2 2 2 0 0 1 2 2v14M17 4V2"/></svg></span>
         <span class="body"><span class="t">Mentoría 1 a 1</span><span class="s">1 año de acompañamiento real</span></span>
+      </a>
+      <a class="opt feat" id="b-salaenvivo">
+        <span class="lico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="12" height="10" rx="2.5"/><path d="M15 10.5l5-2.5v8l-5-2.5z"/></svg></span>
+        <span class="body"><span class="t">Opera en vivo conmigo</span><span class="s">Sala privada</span></span>
       </a>
 
       <a class="opt" id="b-comunidad">
-        <span class="ar"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h15M13 5l7 7-7 7" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <span class="body"><span class="t">Comunidad gratis</span><span class="s">Curso gratis · Trading en vivo</span></span>
+        <span class="lico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2zm0 2a8 8 0 0 1 6.9 12l.1.2-.8 2.8-2.8-.7a8 8 0 1 1-3.4-14.3zm-3 4c-.2 0-.5.1-.7.4-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.8 4.4 3.8 2.2.8 2.6.6 3.1.6.5 0 1.6-.6 1.8-1.3.2-.6.2-1.2.2-1.3-.1-.1-.3-.2-.6-.3-.3-.2-1.6-.8-1.9-.9-.2-.1-.4-.1-.6.1-.2.3-.6.9-.8 1-.1.2-.3.2-.5.1-.3-.1-1.1-.4-2.1-1.3-.8-.7-1.3-1.5-1.5-1.8-.1-.2 0-.4.1-.5l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.6-1.5-.8-2C9.5 8.1 9.3 8 9.1 8H9z"/></svg></span>
+        <span class="body"><span class="t">Comunidad gratis</span></span>
       </a>
 
       <a class="opt" id="b-youtube">
-        <span class="ar"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h15M13 5l7 7-7 7" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <span class="body"><span class="t">YouTube <span class="live"><i></i>En vivo</span></span><span class="s">Trading en vivo todos los días</span></span>
+        <span class="lico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.5a3 3 0 0 0-2.1-2.1C19 5 12 5 12 5s-7 0-8.9.4A3 3 0 0 0 1 7.5 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.5a3 3 0 0 0 2.1 2.1C5 19 12 19 12 19s7 0 8.9-.4a3 3 0 0 0 2.1-2.1A31 31 0 0 0 23.5 12 31 31 0 0 0 23 7.5zM9.75 15.5v-7l6 3.5z"/></svg></span>
+        <span class="body"><span class="t">YouTube <span class="live"><i></i>En vivo</span></span><span class="s">Operativa sesión de Tokio</span></span>
       </a>
 
       <a class="opt" id="b-apex">
@@ -159,6 +175,7 @@
 const LINKS = {
   sorteo:    "sorteo.html",
   mentoria:  "Mentoria.html",
+  salaenvivo:"https://homieoficial1-hash.github.io/Sala-Envivo-/",
   comunidad: "https://chat.whatsapp.com/GWaMz51Tou59ePBaPV6dE7",
   youtube:   "https://www.youtube.com/@SoyHomie.oficial",
   apex:      "https://apextraderfunding.com/member/aff/go/alexvar"
@@ -231,7 +248,7 @@ document.querySelectorAll('.copy-code').forEach(function(btn){
       if(p.y<-6){p.y=h+6;p.x=Math.random()*w;}
       if(p.x<-6)p.x=w+6; if(p.x>w+6)p.x=-6;
       ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,6.283);
-      ctx.fillStyle='rgba(255,255,255,'+(p.a*(0.6+0.4*Math.sin(p.tw)))+')'; ctx.fill();
+      ctx.fillStyle='rgba(246,150,60,'+(p.a*(0.6+0.4*Math.sin(p.tw)))+')'; ctx.fill();
     }
     requestAnimationFrame(tick);
   }
