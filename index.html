@@ -91,6 +91,16 @@
   #b-salaenvivo .lico{background:rgba(45,140,255,.14);border:1px solid rgba(45,140,255,.5);color:#2D8CFF}
   #b-comunidad .lico{background:rgba(37,211,102,.14);border:1px solid rgba(37,211,102,.5);color:#25D366}
   #b-youtube .lico{background:rgba(255,45,45,.12);border:1px solid rgba(255,45,45,.5);color:#FF0000}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .opt.col{flex-direction:column;align-items:flex-start;min-height:162px;padding:16px 15px}
+  .opt.col .lico{margin-right:0}
+  .opt.col .body{margin-top:auto;gap:4px}
+  .opt.col .t{font-size:18px;line-height:1.12}
+  #b-salaenvivo .lico.zoom{background:none;border:none;overflow:hidden}
+  #b-salaenvivo .lico.zoom svg{width:34px;height:34px}
+  .opt .chip{display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:800;color:var(--kick);text-transform:uppercase;letter-spacing:.07em;border:1px solid rgba(246,133,31,.4);padding:3px 8px;border-radius:100px;margin-top:3px}
+  .opt .chip i{width:6px;height:6px;border-radius:50%;background:var(--kick);box-shadow:0 0 6px var(--kick)}
+  .sub{color:#6a6a6a;font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;margin:16px 2px 0}
 
   .opt .body{display:flex;flex-direction:column;gap:3px;min-width:0}
   .opt .t{font-weight:500;font-size:clamp(18px,4.8vw,22px);letter-spacing:-.01em;line-height:1.12;
@@ -139,24 +149,28 @@
         <span class="sico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7S8.5 7 7 5.5 7.5 2 9 2s3 5 3 5zM12 7s3.5 0 5-1.5S16.5 2 15 2s-3 5-3 5z"/></svg></span>
         <span class="body"><span class="t">Sorteo 20 cuentas <span class="free">Nuevo</span></span><span class="s">Regístrate · 23 de diciembre</span></span>
       </a>
-      <a class="opt feat" id="b-mentoria">
-        <span class="lico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M7 20V9a2 2 0 0 1 2-2 2 2 0 0 1 2 2v11M7 7V4"/><path d="M15 20V6a2 2 0 0 1 2-2 2 2 0 0 1 2 2v14M17 4V2"/></svg></span>
-        <span class="body"><span class="t">Mentoría 1 a 1</span><span class="s">1 año de acompañamiento real</span></span>
-      </a>
-      <a class="opt feat" id="b-salaenvivo">
-        <span class="lico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="12" height="10" rx="2.5"/><path d="M15 10.5l5-2.5v8l-5-2.5z"/></svg></span>
-        <span class="body"><span class="t">Opera en vivo conmigo</span><span class="s">Sala privada</span></span>
-      </a>
+      <div class="row2">
+        <a class="opt col feat" id="b-salaenvivo">
+          <span class="lico zoom"><svg viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="11" fill="#2D8CFF"/><path fill="#fff" d="M11 18.8c0-1.6 1.3-2.8 2.8-2.8h10.9c1.6 0 2.8 1.2 2.8 2.8v10.4c0 1.6-1.2 2.8-2.8 2.8H13.8c-1.5 0-2.8-1.2-2.8-2.8V18.8z"/><path fill="#fff" d="M30 21.3l5.4-3.6c.8-.5 1.6.1 1.6 1v10.6c0 .9-.8 1.5-1.6 1L30 26.7v-5.4z"/></svg></span>
+          <span class="body"><span class="t">Opera en vivo conmigo</span><span class="s">Sala privada</span><span class="chip"><i></i>En vivo · L–V</span></span>
+        </a>
+        <a class="opt col feat" id="b-mentoria">
+          <span class="lico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M7 20V9a2 2 0 0 1 2-2 2 2 0 0 1 2 2v11M7 7V4"/><path d="M15 20V6a2 2 0 0 1 2-2 2 2 0 0 1 2 2v14M17 4V2"/></svg></span>
+          <span class="body"><span class="t">Mentoría 1 a 1</span><span class="s">1 año de acompañamiento 1 a 1</span></span>
+        </a>
+      </div>
 
-      <a class="opt" id="b-comunidad">
-        <span class="lico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2zm0 2a8 8 0 0 1 6.9 12l.1.2-.8 2.8-2.8-.7a8 8 0 1 1-3.4-14.3zm-3 4c-.2 0-.5.1-.7.4-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.8 4.4 3.8 2.2.8 2.6.6 3.1.6.5 0 1.6-.6 1.8-1.3.2-.6.2-1.2.2-1.3-.1-.1-.3-.2-.6-.3-.3-.2-1.6-.8-1.9-.9-.2-.1-.4-.1-.6.1-.2.3-.6.9-.8 1-.1.2-.3.2-.5.1-.3-.1-1.1-.4-2.1-1.3-.8-.7-1.3-1.5-1.5-1.8-.1-.2 0-.4.1-.5l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.6-1.5-.8-2C9.5 8.1 9.3 8 9.1 8H9z"/></svg></span>
-        <span class="body"><span class="t">Comunidad gratis</span></span>
-      </a>
-
-      <a class="opt" id="b-youtube">
-        <span class="lico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.5a3 3 0 0 0-2.1-2.1C19 5 12 5 12 5s-7 0-8.9.4A3 3 0 0 0 1 7.5 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.5a3 3 0 0 0 2.1 2.1C5 19 12 19 12 19s7 0 8.9-.4a3 3 0 0 0 2.1-2.1A31 31 0 0 0 23.5 12 31 31 0 0 0 23 7.5zM9.75 15.5v-7l6 3.5z"/></svg></span>
-        <span class="body"><span class="t">YouTube <span class="live"><i></i>En vivo</span></span><span class="s">Operativa sesión de Tokio</span></span>
-      </a>
+      <div class="sub">Gratis</div>
+      <div class="row2">
+        <a class="opt" id="b-comunidad">
+          <span class="lico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2zm0 2a8 8 0 0 1 6.9 12l.1.2-.8 2.8-2.8-.7a8 8 0 1 1-3.4-14.3zm-3 4c-.2 0-.5.1-.7.4-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.8 4.4 3.8 2.2.8 2.6.6 3.1.6.5 0 1.6-.6 1.8-1.3.2-.6.2-1.2.2-1.3-.1-.1-.3-.2-.6-.3-.3-.2-1.6-.8-1.9-.9-.2-.1-.4-.1-.6.1-.2.3-.6.9-.8 1-.1.2-.3.2-.5.1-.3-.1-1.1-.4-2.1-1.3-.8-.7-1.3-1.5-1.5-1.8-.1-.2 0-.4.1-.5l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.6-1.5-.8-2C9.5 8.1 9.3 8 9.1 8H9z"/></svg></span>
+          <span class="body"><span class="t">Comunidad</span></span>
+        </a>
+        <a class="opt" id="b-youtube">
+          <span class="lico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.5a3 3 0 0 0-2.1-2.1C19 5 12 5 12 5s-7 0-8.9.4A3 3 0 0 0 1 7.5 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.5a3 3 0 0 0 2.1 2.1C5 19 12 19 12 19s7 0 8.9-.4a3 3 0 0 0 2.1-2.1A31 31 0 0 0 23.5 12 31 31 0 0 0 23 7.5zM9.75 15.5v-7l6 3.5z"/></svg></span>
+          <span class="body"><span class="t">YouTube</span></span>
+        </a>
+      </div>
 
       <a class="opt" id="b-apex">
         <span class="logo"><img src="data:image/jpeg;base64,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" alt="APEX"></span>
@@ -238,7 +252,7 @@ document.querySelectorAll('.copy-code').forEach(function(btn){
     parts = Array.from({length:n}, ()=>({
       x:Math.random()*w, y:Math.random()*h, r:Math.random()*1.5+.5,
       vy:-(Math.random()*.16+.04), vx:(Math.random()-.5)*.10,
-      a:Math.random()*.32+.08, tw:Math.random()*Math.PI*2
+      a:Math.random()*.42+.14, tw:Math.random()*Math.PI*2
     }));
   }
   function tick(){
