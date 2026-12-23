@@ -596,7 +596,7 @@ async function loadData(){
   try{
     const snap=await getDocs(query(collection(db,COL), orderBy('createdAt','desc')));
     allRows=[]; snap.forEach(d=>allRows.push({id:d.id,...d.data()}));
-    renderStats(); renderList();
+    renderStats(); renderList(); if(typeof linkSeedWinners==='function') linkSeedWinners();
   }catch(err){
     console.error(err);
     list.innerHTML='<div class="empty">Error al cargar. Revisa las reglas de Firestore y tu conexión.<br><small>'+err.message+'</small></div>';
@@ -701,6 +701,27 @@ document.getElementById('search').oninput=()=>renderList();
 /* ===== SORTEO ACUMULATIVO: de a poquitos, sin repetir ===== */
 let drawn=[], drawnIds=new Set(), drawnKeys=new Set();
 let showData=false;
+const LS_KEY='nq_sorteo_winners_v1';
+/* Ganadores ya sorteados en vivo — SOLO nombres. El contacto se consulta en vivo de la base; nunca se guarda en este archivo. */
+const SEED=['Ramón de Jesús Encarnacion paniagua','Juan Diego Giraldo','Ada Catalina Muñoz muñoz','Helder Gastelbondo','Teodoro Matarrita Gomez','Nelson Puerta'];
+function norm(s){ return (s||'').toLowerCase().replace(/\s+/g,' ').trim(); }
+function saveWinners(){ try{ localStorage.setItem(LS_KEY, JSON.stringify({drawn, ids:[...drawnIds], keys:[...drawnKeys]})); }catch(e){} }
+(function loadWinners(){
+  let raw=null; try{ raw=localStorage.getItem(LS_KEY); }catch(e){}
+  if(raw!==null){ try{ const s=JSON.parse(raw); drawn=s.drawn||[]; drawnIds=new Set(s.ids||[]); drawnKeys=new Set(s.keys||[]); return; }catch(e){} }
+  drawn=SEED.map(nombre=>({nombre})); saveWinners();
+})();
+/* enlaza los nombres pre-cargados con la base: trae su contacto (privado) y evita repetirlos */
+function linkSeedWinners(){
+  let changed=false;
+  drawn.forEach(w=>{
+    if(w.email) return;
+    const row=allRows.find(r=>norm(r.nombre)===norm(w.nombre));
+    if(row){ w.email=row.email; w.whatsapp=row.whatsapp||''; w.empresa=row.empresa||''; w.tamano=row.tamano||'';
+      drawnIds.add(row.id); const k=(row.emailLower||row.email||'').toLowerCase(); if(k) drawnKeys.add(k); changed=true; }
+  });
+  if(changed){ saveWinners(); renderWinners(); }
+}
 function renderWinners(){
   const box=document.getElementById('winners');
   if(!drawn.length){ box.classList.remove('show'); box.innerHTML=''; return; }
@@ -712,31 +733,33 @@ function renderWinners(){
       '<button class="gbtn sm" id="toggleData" style="font-size:11px">'+(showData?'🙈 Ocultar datos':'👁 Ver datos (privado)')+'</button>'+
     '</div>'+
     (showData?'<div style="font-size:11px;color:#b85c00;margin-bottom:8px">⚠ Datos visibles — no compartas pantalla</div>':'')+
-    drawn.map((w,i)=>'<div class="winner"><div class="wn">'+(i+1)+'</div><div class="wi"><b>'+esc(w.nombre)+'</b><span class="wmeta">'+esc(w.email)+' · '+esc(w.whatsapp||'')+' · '+esc(w.empresa)+' '+esc(w.tamano)+'</span></div></div>').join('');
+    drawn.map((w,i)=>'<div class="winner"><div class="wn">'+(i+1)+'</div><div class="wi"><b>'+esc(w.nombre)+'</b><span class="wmeta">'+(w.email?esc(w.email)+' · '+esc(w.whatsapp||'')+' · '+esc(w.empresa||'')+' '+esc(w.tamano||''):'(usa \u201CActualizar\u201D para cargar el contacto)')+'</span></div></div>').join('');
   box.classList.add('show');
   const tb=document.getElementById('toggleData'); if(tb) tb.onclick=()=>{ showData=!showData; renderWinners(); };
 }
 document.getElementById('drawBtn').onclick=()=>{
   const n=Math.max(1,parseInt(document.getElementById('nWin').value)||1);
   const uniq=document.getElementById('uniqPerson').checked;
-  // elegibles: aprobados que todavía NO han salido (por boleta y, si aplica, por persona)
   let pool=allRows.filter(r=>r.estado==='aprobado' && !drawnIds.has(r.id)
-    && !(uniq && drawnKeys.has((r.emailLower||r.email||'').toLowerCase())));
+    && !drawnKeys.has((r.emailLower||r.email||'').toLowerCase())
+    && !drawn.some(w=>norm(w.nombre)===norm(r.nombre)));
   if(!pool.length){ alert('No quedan participaciones aprobadas disponibles para sortear.'); return; }
   const batchKeys=new Set(); let added=0;
   while(added<n && pool.length){
     const i=Math.floor(Math.random()*pool.length);
     const w=pool[i]; const key=(w.emailLower||w.email||'').toLowerCase();
     if(uniq && (drawnKeys.has(key)||batchKeys.has(key))){ pool.splice(i,1); continue; }
-    drawn.push(w); drawnIds.add(w.id); if(key){drawnKeys.add(key);} batchKeys.add(key);
+    drawn.push({nombre:w.nombre, email:w.email, whatsapp:w.whatsapp||'', empresa:w.empresa||'', tamano:w.tamano||''});
+    drawnIds.add(w.id); if(key){drawnKeys.add(key);} batchKeys.add(key);
     pool.splice(i,1); added++;
   }
-  renderWinners();
+  saveWinners(); renderWinners();
 };
 document.getElementById('resetDrawBtn').onclick=()=>{
   if(drawn.length && !confirm('¿Reiniciar la lista de ganadores? Esto NO borra ningún registro.')) return;
-  drawn=[]; drawnIds.clear(); drawnKeys.clear(); renderWinners();
+  drawn=[]; drawnIds.clear(); drawnKeys.clear(); saveWinners(); renderWinners();
 };
+renderWinners();
 
   (function(){var btn=document.getElementById('sctaBtn'),sc=document.getElementById('stickyCta'),form=document.getElementById('regForm'),foot=document.querySelector('.foot');
     if(btn&&form){btn.addEventListener('click',function(){var dc=document.getElementById('doneCard');var t=(dc&&dc.classList.contains('show'))?dc:form;t.scrollIntoView({behavior:'smooth',block:'start'});});}
