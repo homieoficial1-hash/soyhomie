@@ -407,9 +407,11 @@
       <h3>🎲 Realizar el sorteo</h3>
       <p>Elige ganadores al azar entre las participaciones <b>aprobadas</b>. Cada participación aprobada es una boleta (más compras = más chance).</p>
       <div class="drow">
-        <label>Ganadores: <input type="number" id="nWin" value="20" min="1" max="200"></label>
+        <label>Sacar ahora: <input type="number" id="nWin" value="1" min="1" max="200"></label>
+        <label>Meta: <input type="number" id="goalWin" value="20" min="1" max="200"></label>
         <label><input type="checkbox" id="uniqPerson" checked> Un premio por persona</label>
-        <button class="gbtn sm" id="drawBtn" style="border-color:rgba(var(--accRGB),.5);color:var(--acc)">Sortear</button>
+        <button class="gbtn sm" id="drawBtn" style="border-color:rgba(var(--accRGB),.5);color:var(--acc)">Sortear siguiente</button>
+        <button class="gbtn sm" id="resetDrawBtn">Reiniciar lista</button>
       </div>
       <div class="winners" id="winners"></div>
     </div>
@@ -694,27 +696,37 @@ document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
 document.getElementById('search').oninput=()=>renderList();
 
 /* sorteo */
+/* ===== SORTEO ACUMULATIVO: de a poquitos, sin repetir ===== */
+let drawn=[], drawnIds=new Set(), drawnKeys=new Set();
+function renderWinners(){
+  const box=document.getElementById('winners');
+  if(!drawn.length){ box.classList.remove('show'); box.innerHTML=''; return; }
+  const goal=Math.max(drawn.length,parseInt(document.getElementById('goalWin').value)||drawn.length);
+  const done=drawn.length>=goal;
+  box.innerHTML='<div style="font-size:13px;color:var(--acc);font-weight:700;margin-bottom:10px">🏆 Ganadores: '+drawn.length+' / '+goal+(done?' · ¡Completado!':'')+'</div>'+
+    drawn.map((w,i)=>'<div class="winner"><div class="wn">'+(i+1)+'</div><div class="wi"><b>'+esc(w.nombre)+'</b><span>'+esc(w.email)+' · '+esc(w.whatsapp||'')+' · '+esc(w.empresa)+' '+esc(w.tamano)+'</span></div></div>').join('');
+  box.classList.add('show');
+}
 document.getElementById('drawBtn').onclick=()=>{
   const n=Math.max(1,parseInt(document.getElementById('nWin').value)||1);
   const uniq=document.getElementById('uniqPerson').checked;
-  let pool=allRows.filter(r=>r.estado==='aprobado');
-  if(!pool.length){ alert('No hay participaciones aprobadas todavía.'); return; }
-  const winners=[], used=new Set();
-  pool=pool.slice();
-  while(winners.length<n && pool.length){
+  // elegibles: aprobados que todavía NO han salido (por boleta y, si aplica, por persona)
+  let pool=allRows.filter(r=>r.estado==='aprobado' && !drawnIds.has(r.id)
+    && !(uniq && drawnKeys.has((r.emailLower||r.email||'').toLowerCase())));
+  if(!pool.length){ alert('No quedan participaciones aprobadas disponibles para sortear.'); return; }
+  const batchKeys=new Set(); let added=0;
+  while(added<n && pool.length){
     const i=Math.floor(Math.random()*pool.length);
-    const w=pool[i];
-    const key=(w.emailLower||w.email||'').toLowerCase();
-    if(uniq){
-      if(used.has(key)){ pool=pool.filter(x=>((x.emailLower||x.email||'').toLowerCase())!==key); continue; }
-      used.add(key);
-    }
-    winners.push(w); pool.splice(i,1);
+    const w=pool[i]; const key=(w.emailLower||w.email||'').toLowerCase();
+    if(uniq && (drawnKeys.has(key)||batchKeys.has(key))){ pool.splice(i,1); continue; }
+    drawn.push(w); drawnIds.add(w.id); if(key){drawnKeys.add(key);} batchKeys.add(key);
+    pool.splice(i,1); added++;
   }
-  const box=document.getElementById('winners');
-  box.innerHTML='<div style="font-size:13px;color:var(--acc);font-weight:700;margin-bottom:10px">🏆 '+winners.length+' ganador(es) · '+new Date().toLocaleString('es-CO')+'</div>'+
-    winners.map((w,i)=>'<div class="winner"><div class="wn">'+(i+1)+'</div><div class="wi"><b>'+esc(w.nombre)+'</b><span>'+esc(w.email)+' · '+esc(w.whatsapp||'')+' · '+esc(w.empresa)+' '+esc(w.tamano)+'</span></div></div>').join('');
-  box.classList.add('show');
+  renderWinners();
+};
+document.getElementById('resetDrawBtn').onclick=()=>{
+  if(drawn.length && !confirm('¿Reiniciar la lista de ganadores? Esto NO borra ningún registro.')) return;
+  drawn=[]; drawnIds.clear(); drawnKeys.clear(); renderWinners();
 };
 
   (function(){var btn=document.getElementById('sctaBtn'),sc=document.getElementById('stickyCta'),form=document.getElementById('regForm'),foot=document.querySelector('.foot');
