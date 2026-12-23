@@ -232,6 +232,8 @@
   .winner .wi{flex:1;min-width:0}
   .winner .wi b{font-size:15px}
   .winner .wi span{display:block;font-size:12px;color:var(--muted);word-break:break-all}
+  .winner .wi span.wmeta{display:none}
+  .winners.reveal .wi span.wmeta{display:block}
 
   @media(max-width:560px){ .hero h1{font-size:30px} .prize .pv{font-size:34px} }
 
@@ -698,14 +700,21 @@ document.getElementById('search').oninput=()=>renderList();
 /* sorteo */
 /* ===== SORTEO ACUMULATIVO: de a poquitos, sin repetir ===== */
 let drawn=[], drawnIds=new Set(), drawnKeys=new Set();
+let showData=false;
 function renderWinners(){
   const box=document.getElementById('winners');
   if(!drawn.length){ box.classList.remove('show'); box.innerHTML=''; return; }
   const goal=Math.max(drawn.length,parseInt(document.getElementById('goalWin').value)||drawn.length);
   const done=drawn.length>=goal;
-  box.innerHTML='<div style="font-size:13px;color:var(--acc);font-weight:700;margin-bottom:10px">🏆 Ganadores: '+drawn.length+' / '+goal+(done?' · ¡Completado!':'')+'</div>'+
-    drawn.map((w,i)=>'<div class="winner"><div class="wn">'+(i+1)+'</div><div class="wi"><b>'+esc(w.nombre)+'</b><span>'+esc(w.email)+' · '+esc(w.whatsapp||'')+' · '+esc(w.empresa)+' '+esc(w.tamano)+'</span></div></div>').join('');
+  box.classList.toggle('reveal', showData);
+  box.innerHTML='<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px">'+
+      '<span style="font-size:13px;color:var(--acc);font-weight:700">🏆 Ganadores: '+drawn.length+' / '+goal+(done?' · ¡Completado!':'')+'</span>'+
+      '<button class="gbtn sm" id="toggleData" style="font-size:11px">'+(showData?'🙈 Ocultar datos':'👁 Ver datos (privado)')+'</button>'+
+    '</div>'+
+    (showData?'<div style="font-size:11px;color:#b85c00;margin-bottom:8px">⚠ Datos visibles — no compartas pantalla</div>':'')+
+    drawn.map((w,i)=>'<div class="winner"><div class="wn">'+(i+1)+'</div><div class="wi"><b>'+esc(w.nombre)+'</b><span class="wmeta">'+esc(w.email)+' · '+esc(w.whatsapp||'')+' · '+esc(w.empresa)+' '+esc(w.tamano)+'</span></div></div>').join('');
   box.classList.add('show');
+  const tb=document.getElementById('toggleData'); if(tb) tb.onclick=()=>{ showData=!showData; renderWinners(); };
 }
 document.getElementById('drawBtn').onclick=()=>{
   const n=Math.max(1,parseInt(document.getElementById('nWin').value)||1);
